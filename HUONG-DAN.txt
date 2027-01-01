@@ -1,0 +1,39 @@
+CÀI ĐĂNG NHẬP GMAIL VÀ XẾP HẠNG CHUNG
+
+1. Vào console.firebase.google.com, đăng nhập Gmail, tạo dự án mới (Create project).
+2. Authentication > Get started > Sign-in method > Google > Enable > Save.
+3. Firestore Database > Create database > chọn khu vực asia-southeast1 > Production mode.
+4. Trong Firestore, mở tab Rules, xóa hết, dán đoạn dưới rồi bấm Publish:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /plays/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= request.resource.data.n * 30;
+    }
+  }
+}
+
+5. Project settings (bánh răng) > Your apps > biểu tượng </> (Web) > đăng ký app.
+   Chép apiKey, authDomain, projectId, appId dán vào file config.js (giữa hai dấu nháy).
+6. Đưa cả thư mục lên Netlify.
+7. Authentication > Settings > Authorized domains > Add domain:
+   dán tên miền của bạn, ví dụ ten-cua-ban.netlify.app (không có https://).
+
+Lưu ý: mở game bằng link trên mạng (không mở trực tiếp file), dùng Chrome hoặc Safari.
+
+THÊM CHO KIM CƯƠNG, AVATAR, BẠN BÈ (bắt buộc)
+Firestore > Rules: thêm đoạn sau ngay TRÊN dòng "match /plays/{id} {" rồi bấm Publish:
+
+    match /profiles/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.d is int && request.resource.data.d >= 0;
+    }

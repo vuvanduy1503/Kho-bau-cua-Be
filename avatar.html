@@ -1,0 +1,47 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avatar của tôi</title>
+<style>body{margin:0;font:700 17px system-ui,sans-serif;background:linear-gradient(#e5dbff,#c5f6fa);min-height:100vh;color:#14365c;text-align:center}main{max-width:640px;margin:auto;padding:10px}
+button,input{font:inherit;border:3px solid #14365c;border-radius:14px;padding:8px 12px;margin:4px;background:#fff;color:#14365c}.on{background:#ffd43b}
+.c{background:#fff;border-radius:20px;padding:10px;margin-top:8px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.g button{margin:0;font-size:14px}.g img{width:100%;height:76px;object-fit:contain;display:block}
+.me{display:grid;grid-template-columns:2fr 1fr;gap:8px;align-items:start}.me .g{grid-template-columns:1fr;max-height:440px;overflow:auto}</style>
+<main><a href="index.html">🏠 Trang chính</a><h2 id="top"></h2><p id="st"></p><div id="tabs"></div><div id="v">Đang tải...</div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script><script src="wallet.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+let tab=location.hash=='#ban'?2:0,w;
+const ids=(g,n)=>Array.from({length:n},(_,i)=>g+('htbds'.includes(g)?20+i:i));
+const SHOP=[['Nhân vật','c',5],['Đồ nguyên bộ','d',10],['Áo','t',5],['Quần, váy','b',5],['Mũ, phụ kiện','h',15],['Giày, tất','s',15],['Cánh','w',6],['Quyền trượng','g',8]];
+const card=(id,label,on)=>`<button data-id="${id}" class="${on?'on':''}"><img src="av/${id}.png" alt="">${label}</button>`;
+async function draw(){try{w=await Kho.read()}catch(e){$('v').textContent='Không tải được tủ đồ ('+(e.code||e.message)+'). Kiểm tra mạng và Rules của Firebase.';return}
+$('st').textContent=Kho.status();
+if(!Kho.user()&&window.firebase){$('st').insertAdjacentHTML('beforeend','<br><button id="gg" class="on">Đăng nhập bằng Gmail</button><br><span id="er"></span>');
+firebase.auth().getRedirectResult().catch(e=>{if($('er'))$('er').textContent='Chưa đăng nhập được ('+e.code+')'});
+$('gg').onclick=()=>($('er').textContent='Đang mở đăng nhập Google…',firebase.auth())[/iPhone|iPad|iPod/.test(navigator.userAgent)?'signInWithRedirect':'signInWithPopup'](new firebase.auth.GoogleAuthProvider()).catch(e=>{$('er').textContent='Chưa đăng nhập được ('+e.code+')'})}
+$('top').textContent=`💎 ${w.d} kim cương`;
+$('tabs').innerHTML=['👧 Avatar của tôi','🛍️ Cửa hàng','🤝 Bạn bè'].map((t,i)=>`<button data-tab="${i}" class="${i==tab?'on':''}">${t}</button>`).join('');
+const v=$('v');
+if(tab==0){const shelf=w.own.filter(i=>i!=w.ch&&w.worn[i[0]]!=i);
+v.innerHTML=`<div class="c">Tên nhân vật: <input id="nm" maxlength="30" value="${esc(w.name)}"><button id="sv">Lưu tên</button></div><div class="me"><div class="c">${w.ch?Kho.figure(w,1):'Bé chưa có nhân vật. Vào Cửa hàng mua một bạn nhé!'}</div><div class="g">${shelf.map(i=>card(i,i[0]=='c'?'Đổi bạn':'Mặc')).join('')}</div></div><p>Bấm đồ bên cạnh để mặc, bấm đồ trên người để cất.</p>`;
+$('sv').onclick=async()=>{await Kho.change(x=>{x.name=$('nm').value.trim()});Kho.toast('Đã lưu tên')}}
+else if(tab==1)v.innerHTML=SHOP.map(([t,g,n])=>`<div class="c"><h3>${t}</h3><div class="g">${ids(g,n).map(i=>card(i,w.own.includes(i)?'✅ Đã mua':'💎 '+Kho.price(i))).join('')}${'<button disabled>🔒<br>Sắp mở</button>'.repeat(2)}</div></div>`).join('');
+else{if(!Kho.user()){v.innerHTML='<div class="c">Bấm nút Đăng nhập bằng Gmail ở trên để kết bạn.</div>';return}
+v.innerHTML=`<div class="c"><input id="q" placeholder="Tên nhân vật của bạn"><button id="go">🔍 Tìm bạn</button><div id="rs"></div></div><div id="fr"></div>`;
+const show=(p,id,add)=>`<div class="c"><b>${esc(p.name)}</b><br>${Kho.figure({...p,worn:p.worn||{}})||'Chưa có nhân vật'}${add?`<br><button data-add="${esc(id)}">➕ Kết bạn</button>`:''}</div>`;
+const key=t=>String(t||'').normalize('NFC').trim().toLowerCase();
+$('go').onclick=async()=>{const q=key($('q').value);if(!q)return $('q').focus();$('rs').textContent='Đang tìm...';
+try{const all=(await Kho.db().limit(500).get()).docs.filter(d=>d.id!=Kho.user().uid&&key(d.data().name).includes(q)).slice(0,10);
+$('rs').innerHTML=all.map(d=>show(d.data(),d.id,!w.friends.includes(d.id))).join('')||'Không tìm thấy. Bạn đó cần đăng nhập Gmail và đã lưu tên nhân vật.'}
+catch(e){$('rs').textContent='Chưa tìm được ('+(e.code||e.message)+'). Kiểm tra Rules phần profiles.'}};
+$('q').onkeydown=e=>{if(e.key=='Enter')$('go').click()};
+for(const f of w.friends){const d=await Kho.db().doc(f).get();if(d.exists&&$('fr'))$('fr').insertAdjacentHTML('beforeend',show(d.data(),f))}}}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-id],[data-off],[data-add]');if(!t)return;const{tab:tb,id,off,add}=t.dataset;
+if(tb){tab=+tb;return draw()}
+try{if(add)await Kho.change(x=>{if(!x.friends.includes(add))x.friends.push(add)});
+else if(off)await Kho.change(x=>{delete x.worn[off]});
+else if(tab==1){if(w.own.includes(id))return Kho.toast('Bé đã có món này rồi.');const p=Kho.price(id);if(w.d<p)return Kho.toast(`Cần ${p} kim cương, bé chơi thêm nhé!`);
+if(!confirm(`Mua món này với ${p} kim cương?`))return;
+await Kho.change(x=>{if(x.d<p||x.own.includes(id))return;x.d-=p;x.own.push(id);if(id[0]=='c'&&!x.ch)x.ch=id;if(id[0]=='g')x.worn.g=id});Kho.toast('🎉 Mua thành công!')}
+else await Kho.change(x=>{const g=id[0];if(g=='c'){x.ch=id;return}x.worn[g]=id;if(g=='d'){delete x.worn.t;delete x.worn.b}if(g=='t'||g=='b')delete x.worn.d})}
+catch(err){Kho.toast('⚠️ Chưa lưu được, thử lại nhé.')}draw()});
+window.onWallet=draw;draw();
+</script></html>

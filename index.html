@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đảo Kho Báu Của Bé</title>
+<style>body{margin:0;font:700 19px system-ui,sans-serif;background:linear-gradient(#7fd8ff,#ffe08a);min-height:100vh;color:#14365c;text-align:center}main{max-width:620px;margin:auto;padding:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g>*{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid #14365c;border-radius:24px;box-shadow:0 7px 0 #14365c;color:#14365c;text-decoration:none;padding:6px}
+b{font-size:64px}button{font:inherit;border:3px solid #14365c;border-radius:14px;padding:10px 16px;margin-top:20px;background:#fff;color:#14365c;cursor:pointer}</style>
+<main><h1>🏝️ Đảo Kho Báu Của Bé</h1><div class="g">
+<a href="toan/index.html" style="background:#ffd43b"><b>🧮</b>Toán lớp 3</a>
+<a href="tieng-anh/index.html" style="background:#ffb3d1"><b>🦜</b>Tiếng Anh biết nói</a>
+<a href="phien-am/index.html" style="background:#d3f9d8"><b>🔤</b>Bé luyện phiên âm</a>
+<a href="ngay-thang/index.html" style="background:#d0ebff"><b>📅</b>Toán tìm ngày tháng</a>
+<a href="sach/index.html" style="background:#ffd8a8"><b>📘</b>Grammar Friends 1</a></div>
+<p><a href="avatar.html#ban" style="display:block;padding:14px;border:4px solid #14365c;border-radius:20px;background:#d0ebff;color:#14365c;text-decoration:none">🔍 Tìm bạn bè</a></p><p><a href="avatar.html" style="display:block;padding:14px;border:4px solid #14365c;border-radius:20px;background:#fff;color:#14365c;text-decoration:none">👧 Avatar của tôi · 🛍️ Cửa hàng · 🤝 Bạn bè</a></p><button id="bt" hidden></button><p id="tx"></p></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script><script>
+if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);const a=firebase.auth(),b=document.getElementById('bt'),t=document.getElementById('tx');
+a.onAuthStateChanged(u=>{b.hidden=false;b.textContent=u?'Đăng xuất':'Đăng nhập bằng Gmail';t.textContent=u?'Đã đăng nhập: điểm được lên bảng xếp hạng chung.':'Chơi ngay không cần đăng nhập cũng được.'});
+b.onclick=()=>a.currentUser?a.signOut():a[/iPhone|iPad|iPod/.test(navigator.userAgent)?'signInWithRedirect':'signInWithPopup'](new firebase.auth.GoogleAuthProvider()).catch(e=>t.textContent='Chưa đăng nhập được ('+e.code+'). Hãy mở bằng Chrome hoặc Safari.')}
+</script></html>
