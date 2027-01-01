@@ -1,84 +1,16 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grammar Friends 1</title>
-<style>body{margin:0;font:700 19px/1.45 system-ui,sans-serif;background:linear-gradient(#c5f6fa,#fff3bf);min-height:100vh;color:#14365c;text-align:center}main{max-width:640px;margin:auto;padding:10px}
-.c{background:#fff;border:4px solid #14365c;border-radius:22px;padding:14px}button,input,select{font:inherit;border:3px solid #14365c;border-radius:13px;padding:7px 12px;margin:4px;background:#fff;color:#14365c}.go{background:#ffd43b}
-#nx{width:96%;background:#51cf66;margin-bottom:10px}input.b{width:9em;border-width:0 0 3px;border-radius:0;text-align:center;color:#1971c2}
-img{max-width:100%;max-height:330px;border-radius:10px}.ex{background:#e7f5ff;border-radius:12px;padding:8px;margin:8px 0;font-size:17px}.ex i{color:#1971c2}.ln{margin:10px 0}.ok{background:#d3f9d8}.no{background:#ffe3e3}.fb{border-radius:12px;padding:10px}
-table{width:100%;border-collapse:collapse;font-size:16px}td{border-bottom:2px dashed #9cc;padding:4px}.hidden{display:none}.bd{font-size:100px}</style>
-<div id="game" class="hidden"></div><main id="m"></main>
-<script>
-const $=i=>document.getElementById(i),m=$('m');
-const load=k=>{try{return JSON.parse(localStorage['sb_'+k]||'[]')}catch(e){return[]}},save=(k,v)=>{try{localStorage['sb_'+k]=JSON.stringify(v)}catch(e){}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
-const E={},Q=[];
-/* bài: tên, yêu cầu trong sách, câu mẫu. câu: nội dung ({} là chỗ điền), đáp án, hình, ô từ */
-function ex(k,title,task,sample,items){E[k]={title,task,sample};for(const[t,a,img,w]of items)Q.push({k,t,a,img,w})}
-const yn=(q,a,img)=>[q+'<br>{} .',[a],img];
-ex('A','Unit 4 · 5 Look and write (he / she)','Look and write. <br>Yes, he is. · No, he isn’t. · Yes, she is. · No, she isn’t.','Is she a doctor? → <i>No, she isn’t.</i>',[
-yn('Is he a pilot?','Yes, he is','a2'),yn('Is he a vet?','Yes, he is','a3'),yn('Is she a nurse?','Yes, she is','a4'),yn('Is she a housewife?','No, she isn’t','a5'),yn('Is he a doctor?','No, he isn’t','a6')]);
-ex('B','Unit 4 · 6 Words in order','Write the words in the correct order.','she · a · housewife · Is → <i>Is she a housewife?</i><br>she · Yes · is → <i>Yes, she is.</i>',[
-['a · he · Is · policeman','Is he a policeman|No, he isn’t','he · isn’t · No','b2'],['doctor · Is · a · she','Is she a doctor|No, she isn’t','isn’t · No · she','b3'],['teacher · Is · a · she','Is she a teacher|Yes, she is','is · she · Yes','b4'],['he · a · fireman · Is','Is he a fireman|Yes, he is','is · Yes · he','b5']].map(([w1,a,w2,i])=>{const[q,r]=a.split('|');return[`${w1}<br>{} ?<br>${w2}<br>{} .`,[q,r],i]}));
-ex('C','Review 1 · 4 Is it…?','Write. <br>Yes, it is. · No, it isn’t.','Is it a boy? → <i>No, it isn’t.</i> (bạn trong hình là con gái)',[
-yn('Is it a window?','Yes, it is','c2'),yn('Is it a window?','No, it isn’t','c3'),yn('Is it a girl?','Yes, it is','c4')]);
-ex('D','Review 1 · 5 This is / These are','Write <b>This is</b> or <b>These are</b>. Then match.','<i>These are</i> my eyes. <i>b</i>',
-[['ears','These are','c'],['nose','This is','a'],['face','This is','d'],['arms','These are','e']].map(([n,v,l])=>[`{} my ${n}. {}`,[v,l],'d']));
-ex('E','Review 1 · 2 What’s this?','Write questions and answers.<br>rubber · pen · door · eye · arm · ear','What’s <i>this</i>? It’s <i>an ear</i>.',[
-['What’s {} ?<br>It’s {} .',['this','a pen'],'e2'],...[['a door','e3'],['an eye','e4'],['a rubber','e5'],['an arm','e6']].map(([a,i])=>['{} ?<br>{} .',['What’s this','It’s '+a],i])]);
-ex('F','7 This or These','Write <b>This</b> or <b>These</b>.','<i>This</i> is my ball.',
-[['are my cars','These'],['are my trains','These'],['is my teddy','This'],['is my doll','This'],['are my puzzles','These']].map(([s,a])=>[`{} ${s}.`,[a]]));
-ex('G','Unit 3 · 5 is / are','Write sentences. Use <b>is</b> or <b>are</b>.','legs / blue → The <i>legs are blue</i>.',
-[['nose / pink','nose is pink'],['arms / purple','arms are purple'],['fingers / green','fingers are green'],['face / yellow','face is yellow']].map(([s,a])=>[`${s}<br>The {} .`,[a]]));
-ex('H','Unit 2 · 6 Make questions','Write the words in the correct order. Make questions.','this · your · ball · Is → <i>Is this your ball?</i>',
-[['my · this · Is · car','Is this my car'],['Is · kite · this · your','Is this your kite'],['puzzle · your · this · Is','Is this your puzzle'],['my · Is · train · this','Is this my train']].map(([s,a])=>[`${s}<br>{} ?`,[a]]));
-ex('I','Unit 2 · 7 Look and write (it)','Look and write. <br>Yes, it is. · No, it isn’t.','Is this your doll? → <i>Yes, it is.</i> (bạn nhỏ vui)<br>Is this your ball? → <i>No, it isn’t.</i> (bạn nhỏ ngạc nhiên)',
-[['No, it isn’t','i3'],['Yes, it is','i4'],['Yes, it is','i5'],['Yes, it is','i6']].map(([a,i])=>['{} .',[a],i]));
-ex('J','Unit 5 · At the park (Where’s…?)','Look and write. Use <b>in</b>, <b>on</b> or <b>under</b>.','Where’s the ball? → <i>It’s in the box.</i>',
-[['teddy','in the box'],['doll','on the slide'],['kite','under the slide'],['ball','in the pool'],['car','under the seesaw'],['train','on the seesaw']].map(([n,a],k)=>[`Where’s the ${n}?<br>{} .`,['It’s '+a],`j${k}.svg`]));
-ex('K','Unit 6 · My family (I / you, ’s)','Write the answer. <br>am · are · Yes, I am. · No, I’m not. · ’s','I <i>am</i> Ben. · Are you a boy? 👦 → <i>Yes, I am.</i> · (Ben) This is <i>Ben’s</i> kite.',
-[['I {} seven.',['am']],['You {} my sister.',['are']],['Are you a pupil? 🎒 ✅<br>{} .',['Yes, I am']],['Are you a doctor? 👧 ❌<br>{} .',['No, I’m not']],['(Lucy) This is {} doll. 🪆',['Lucy’s']],['(Dad) This is {} car. 🚗',['Dad’s']]]);
-/* Unit 7 trở đi: câu tự soạn theo điểm ngữ pháp của từng bài */
-const U=(k,title,task,sample,list)=>ex(k,title,task,sample,list.map(([t,a])=>[t,[a]]));
-U('L','Unit 7 · Clothes','Write. <br>Yes, they are. · No, they aren’t. · his · her','Are they your socks? 🧦 ✅ → <i>Yes, they are.</i><br>(Tom) This is <i>his</i> hat.',[
-['Are they your shoes? 👟 ✅<br>{} .','Yes, they are'],['Are they your shorts? 🩳 ❌<br>{} .','No, they aren’t'],['Are they your trousers? 👖 ✅<br>{} .','Yes, they are'],['(Ann 👧) This is {} dress. 👗','her'],['(Ben 👦) This is {} coat. 🧥','his']]);
-U('M','Unit 8 · My home','Write. <br>They’re in the … · Yes, he is. · No, she isn’t.','Where are the books? (bedroom) → <i>They’re in the bedroom.</i>',[
-['Where are the cups? ☕ (kitchen)<br>{} .','They’re in the kitchen'],['Where are the towels? 🛁 (bathroom)<br>{} .','They’re in the bathroom'],['Where are the cars? 🚗 (garden)<br>{} .','They’re in the garden'],['👨 🍳 (Dad is in the kitchen)<br>Is he in the kitchen?<br>{} .','Yes, he is'],['👩 🛏️ (Mum is in the bedroom)<br>Is she in the hall?<br>{} .','No, she isn’t']]);
-U('N','Unit 9 · My lunch (have got)','Write. <br>I’ve got · I haven’t got · Yes, I have. · No, I haven’t.','🍌 ✅ → <i>I’ve got</i> a banana.<br>🍎 ❌ → <i>I haven’t got</i> an apple.',[
-['🥪 ✅<br>{} a sandwich.','I’ve got'],['🍪 ❌<br>{} a biscuit.','I haven’t got'],['🍐 ✅<br>{} a pear.','I’ve got'],['Have you got an egg? 🥚 ✅<br>{} .','Yes, I have'],['Have you got an orange? 🍊 ❌<br>{} .','No, I haven’t']]);
-U('O','Unit 10 · My friends (has got)','Write. <br>He’s got · She’s got · He hasn’t got · She hasn’t got','👧 🪁 ✅ → <i>She’s got</i> a kite.',[
-['👦 ⚽ ✅<br>{} a ball.','He’s got'],['👧 🧸 ✅<br>{} a teddy.','She’s got'],['👦 🚂 ❌<br>{} a train.','He hasn’t got'],['👧 🪆 ❌<br>{} a doll.','She hasn’t got'],['👧 🎒 ✅<br>{} a bag.','She’s got']]);
-U('P','Unit 11 · Zoo trip (I like)','Write <b>like</b> or <b>don’t like</b>.','🦁 😀 → I <i>like</i> lions.<br>🐍 🙁 → I <i>don’t like</i> snakes.',[
-['🐵 😀<br>I {} monkeys.','like'],['🐸 🙁<br>I {} frogs.','don’t like'],['🦒 😀<br>I {} giraffes.','like'],['🐯 🙁<br>I {} tigers.','don’t like'],['🐘 😀<br>I {} elephants.','like']]);
-U('Q','Unit 12 · Family meal (Do you like…?)','Write. <br>Yes, I do. · No, I don’t.','Do you like fish? 🐟 😀 → <i>Yes, I do.</i>',[
-['Do you like carrots? 🥕 😀<br>{} .','Yes, I do'],['Do you like meat? 🍖 🙁<br>{} .','No, I don’t'],['Do you like rice? 🍚 😀<br>{} .','Yes, I do'],['Do you like milk? 🥛 🙁<br>{} .','No, I don’t'],['What do you like? 🍞<br>I like {} .','bread']]);
-U('R','Unit 14 · Abilities (can)','Write. <br>can · can’t · Yes, I can. · No, I can’t.','🏊 ✅ → I <i>can</i> swim.<br>Can you fly? ❌ → <i>No, I can’t.</i>',[
-['🏃 ✅<br>I {} run.','can'],['✈️ ❌<br>I {} fly.','can’t'],['Can you jump? 🤸 ✅<br>{} .','Yes, I can'],['Can you drive a car? 🚗 ❌<br>{} .','No, I can’t'],['Can you sing? 🎤 ✅<br>{} .','Yes, I can']]);
-const norm=s=>s.toLowerCase().replace(/[’'.,?!]/g,'').replace(/\s+/g,' ').trim();
-const say=s=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
-let ac;function beep(ok){try{ac=ac||new AudioContext();ac.resume();(ok?[1320,1760]:[220,150]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.type=ok?'sine':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.36)})}catch(e){}}
-let playerName=load('name')[0]||'',score=0,packSize=5,L=[],i=0,right=0,t0=0;
-function home(){$('game').classList.add('hidden');m.innerHTML=`<h1>📘 Grammar Friends 1</h1><small>Bản mới 01/01</small><div class="c"><input id="nm" maxlength="30" placeholder="Tên của bé" value="${esc(playerName)}"><br>
-<select id="bai"><option value="">Tất cả các bài</option>${Object.entries(E).map(([k,v])=>`<option value="${k}">${v.title}</option>`).join('')}</select><br>
-<select id="sz"><option value="5">5 câu</option><option value="10">10 câu</option><option value="0">Nguyên đề</option></select><br><button class="go" id="st">Bắt đầu chơi</button><button id="hs">Lịch sử trên máy</button></div><p><a href="../index.html">🏠 Trang chính</a></p>`;
-$('st').onclick=start;$('hs').onclick=()=>{m.innerHTML=`<div class="c"><table>${load('hist').reverse().slice(0,50).map(x=>`<tr><td>${x.date}</td><td>${esc(x.name)}</td><td>${x.right}/${x.n}</td><td>${x.score} đ</td></tr>`).join('')||'<tr><td>Chưa có lượt chơi.</td></tr>'}</table><button id="bk">Quay lại</button></div>`;$('bk').onclick=home}}
-function start(){const n=$('nm').value.trim();if(!n)return $('nm').focus();playerName=n;save('name',[n]);
-let all=Q.filter(q=>!$('bai').value||q.k==$('bai').value);const z=+$('sz').value;
-if(z)all=all.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,z);
-L=all;i=right=score=0;packSize=L.length;t0=Date.now();$('game').classList.remove('hidden');show()}
-function show(){const q=L[i],x=E[q.k],t=Date.now();let done=false,n=0;
-m.innerHTML=`<button id="nx" class="hidden">${i+1<L.length?'Câu tiếp theo ▶':'Xem kết quả 🏆'}</button><div class="c"><div>Câu ${i+1}/${L.length}</div><div>${x.task}</div><div class="ex">Mẫu: ${x.sample}<br>Bé làm theo y như mẫu nhé!</div>${q.img?`<img src="img/${q.img}${q.img.includes('.')?'':'.jpg'}" alt="">`:''}<div class="ln">${q.t.replace(/\{\}/g,()=>`<input class="b" data-n="${n++}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}</div><button class="go" id="ok">Trả lời</button><div id="fb"></div></div>`;
-const ins=[...m.querySelectorAll('input.b')];
-const check=()=>{if(done)return;const empty=ins.find(e=>!e.value.trim());if(empty)return empty.focus();done=true;
-const ok=ins.every((e,k)=>norm(e.value)==norm(q.a[k])&&(!/’s$/.test(q.a[k])||/[’']s\W*$/i.test(e.value))),s=(Date.now()-t)/1000,p=!ok?0:s<=10?30:s<=30?20:s<=60?10:s<=120?5:0;score+=p;right+=ok;beep(ok);ins.forEach((e,k)=>{e.disabled=true;e.style.background=norm(e.value)==norm(q.a[k])?'#d3f9d8':'#ffc9c9'});$('ok').hidden=true;
-let k=0;const full=q.t.replace(/\{\}/g,()=>`<b style="color:#1971c2">${q.a[k++]}</b>`);
-$('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?`🎉 Chúc mừng bé ${esc(playerName)} đã xuất sắc vượt qua câu ${i+1}! (+${p} điểm)`:'💪 Không sao, hãy cố gắng hơn ở câu tiếp theo nhé!'}<p>Đáp án:<br>${'ABCHIJ'.includes(q.k)?q.a.join('<br>'):full}</p><button id="sp">🔊 Nghe</button></div>`;
-const tmp=document.createElement('div');tmp.innerHTML=full.replace(/<br>/g,'. ').replace(/·/g,',');$('sp').onclick=()=>say(q.a.join(', '));[...m.querySelector('.c').children].forEach(e=>{if(e.id!='fb')e.style.display='none'});$('nx').classList.remove('hidden');scrollTo(0,0)};
-$('ok').onclick=check;ins.forEach(e=>e.onkeydown=v=>{if(v.key=='Enter')check()});
-$('nx').onclick=()=>{++i<L.length?show():end()};scrollTo(0,0)}
-function saveScore(){const h=load('hist'),e={id:Date.now(),name:playerName,score,right,n:packSize,sec:Math.round((Date.now()-t0)/1000),date:new Date().toLocaleString('vi-VN')};h.push(e);save('hist',h.slice(-300));return e}
-function end(){$('game').classList.add('hidden');saveScore();const h=load('hist'),e=h[h.length-1];
-const top=h.filter(x=>x.n==e.n&&x.score>0).sort((a,b)=>b.score-a.score||a.sec-b.sec).slice(0,10),k=top.findIndex(x=>x.id==e.id),B=[['Bạch Kim','💎'],['Vàng','🥇'],['Bạc','🥈'],['Con Bò','🐮'],['Con Heo','🐷'],['Con Gián','🪳'],['Con Tôm','🦐']][k],nm=esc(e.name);
-m.innerHTML=`<div class="c"><h1>${e.score} điểm</h1>Đúng ${e.right}/${e.n} câu<p>${k<0?`Bé ${nm} chưa được xếp hạng, hãy cố gắng lần sau nhé!`:`🏆 Chúc mừng bé ${nm} đã đạt giải ${['nhất','nhì','ba','tư','năm','sáu','bảy','tám','chín','mười'][k]}!`}</p><p>${B?`Chúc mừng bé ${nm} đạt huy hiệu ${B[0]}!`:'Bé chưa có huy hiệu.'}</p>${B?`<div class="bd">${B[1]}</div>`:''}<h3>Bảng xếp hạng ${e.n} câu (máy này)</h3><table>${top.map((x,j)=>`<tr><td>${j+1}</td><td>${esc(x.name)}</td><td>${x.score}</td><td>${x.sec} giây</td></tr>`).join('')}</table><button class="go" id="hm">Chơi tiếp</button></div>`;$('hm').onclick=home;
-window.Kho&&Kho.pay(e.right,e.n,e.name)}
-home();
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="../config.js"></script><script>window.GAME="sb"</script><script src="../sync.js"></script><script src="../wallet.js"></script></html>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đảo Kho Báu Của Bé</title>
+<style>body{margin:0;font:700 19px system-ui,sans-serif;background:linear-gradient(#7fd8ff,#ffe08a);min-height:100vh;color:#14365c;text-align:center}main{max-width:620px;margin:auto;padding:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g>*{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid #14365c;border-radius:24px;box-shadow:0 7px 0 #14365c;color:#14365c;text-decoration:none;padding:6px}
+b{font-size:64px}button{font:inherit;border:3px solid #14365c;border-radius:14px;padding:10px 16px;margin-top:20px;background:#fff;color:#14365c;cursor:pointer}</style>
+<main><h1>🏝️ Đảo Kho Báu Của Bé</h1><div class="g">
+<a href="toan/index.html" style="background:#ffd43b"><b>🧮</b>Toán lớp 3</a>
+<a href="tieng-anh/index.html" style="background:#ffb3d1"><b>🦜</b>Tiếng Anh biết nói</a>
+<a href="phien-am/index.html" style="background:#d3f9d8"><b>🔤</b>Bé luyện phiên âm</a>
+<a href="ngay-thang/index.html" style="background:#d0ebff"><b>📅</b>Toán tìm ngày tháng</a>
+<a href="sach/index.html" style="background:#ffd8a8"><b>📘</b>Grammar Friends 1</a></div>
+<p><a href="avatar.html#ban" style="display:block;padding:14px;border:4px solid #14365c;border-radius:20px;background:#d0ebff;color:#14365c;text-decoration:none">🔍 Tìm bạn bè</a></p><p><a href="avatar.html" style="display:block;padding:14px;border:4px solid #14365c;border-radius:20px;background:#fff;color:#14365c;text-decoration:none">👧 Avatar của tôi · 🛍️ Cửa hàng · 🤝 Bạn bè</a></p><button id="bt" hidden></button><p id="tx"></p></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script><script>
+if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);const a=firebase.auth(),b=document.getElementById('bt'),t=document.getElementById('tx');
+a.onAuthStateChanged(u=>{b.hidden=false;b.textContent=u?'Đăng xuất':'Đăng nhập bằng Gmail';t.textContent=u?'Đã đăng nhập: điểm được lên bảng xếp hạng chung.':'Chơi ngay không cần đăng nhập cũng được.'});
+b.onclick=()=>a.currentUser?a.signOut():a[/iPhone|iPad|iPod/.test(navigator.userAgent)?'signInWithRedirect':'signInWithPopup'](new firebase.auth.GoogleAuthProvider()).catch(e=>t.textContent='Chưa đăng nhập được ('+e.code+'). Hãy mở bằng Chrome hoặc Safari.')}
+</script></html>
